@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Princess Day Letter for Aaruuu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ff9ecd, #ffb3ff, #ffc8e6, #ffe0ff);
+    animation: bgShift 8s infinite alternate;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: auto;
+  }
+
+  @keyframes bgShift {
+    0% { background: linear-gradient(135deg, #ff9ecd, #ffb3ff, #ffc8e6, #ffe0ff); }
+    50% { background: linear-gradient(135deg, #ff7ac9, #ffa8ff, #ffbde3, #ffd4ff); }
+    100% { background: linear-gradient(135deg, #ff66c4, #ff99ff, #ffb0e8, #ffcfff); }
+  }
+
+  .glow-ring{
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,182,193,0.7), transparent);
+    filter: blur(30px);
+    animation: pulse 3s infinite;
+    z-index: 0;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .letter-container {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  .envelope {
+    font-size: 110px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: drop-shadow(0 0 15px #ff7ab8);
+    animation: bounce 2s infinite ease-in-out, rainbowGlow 3s infinite alternate;
+    display: inline-block;
+    user-select: none;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes rainbowGlow {
+    0% { filter: drop-shadow(0 0 15px #ff66c4); }
+    50% { filter: drop-shadow(0 0 25px #ff99ff); }
+    100% { filter: drop-shadow(0 0 35px #ffc8ff); }
+  }
+
+  .hidden-letter {
+    display: none;
+    position: relative;
+    margin: 18px auto 0;
+    background: linear-gradient(135deg, #fff0f7, #ffe6ff);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    max-width: 520px;
+    font-size: 20px;
+    line-height: 1.6;
+    animation: fadeIn 0.45s ease-in-out;
+    color: #c2185b;
+    font-weight: 500;
+    text-shadow: 0 0 5px #ffd6f5;
+    border: 4px solid;
+    border-image: linear-gradient(45deg, #ff66c4, #ff9aec, #ffaaff, #ffccff, #ffe6ff) 1;
+    z-index:5;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #b00059;
+    text-shadow: 0 0 8px #ffb3df;
+  }
+
+  .letter-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    text-align: center;
+    color: #6b0232;
+    padding: 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb3e6, #ffd6f9, #ffe6ff);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.2;
+    filter: drop-shadow(0 0 8px #ff80bf) drop-shadow(0 0 15px #ffb3d9);
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(120vh) scale(0.8); opacity: 0; }
+    15% { opacity: 0.25; }
+    100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+  }
+
+  /* Sparkle */
+  .sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, white, transparent);
+    border-radius: 50%;
+    animation: sparkleFloat 1.5s linear infinite;
+    pointer-events: none;
+    z-index:1;
+  }
+  @keyframes sparkleFloat {
+    from { transform: scale(0) translateY(0); opacity: 1; }
+    to { transform: scale(1.4) translateY(-40px); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width:600px){
+    .envelope { font-size: 80px; }
+    .hidden-letter { max-width: 92%; font-size: 18px; padding: 18px; }
+    .glow-ring{ width:150px; height:150px; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow-ring" style="left: calc(50% - 110px); top: 80px;"></div>
+
+  <div class="letter-container" onclick="toggleLetter()" title="Click to open the letter">
+    <div class="envelope" id="envelope-emoji">💌</div>
+
+    <div id="letter" class="hidden-letter" aria-hidden="true">
+      <div class="letter-title">For My Princess Aaruuu 💖</div>
+      <div class="letter-text">
+Happy princess day my aaruuuu 💗<br><br>
+Tu khup special aahes babyyy… karach tu ek princess peksha kami nahi. Tu yeudi godd, sundar, hushar, cute, sweet aani samjuddar aahes. Tu chidli tari godd aastes aani tujhe te chota bala sarkha vaghna majha titech hruday melt houn jata. 💞<br><br>
+Tujhya te hasna, tujha bolna, tujhe dole, tujhe kesa… sagla kiti perfect banavla aahe devani. Tula baykoo… tujhya sarkhi karach kuthe nahi ga baykoo. 🫠🌹<br><br>
+Tula vatta tu kay normal mulgi aahe pn nahi babyy… tu majhya sathi sagla aahe baykoo. Tujhya sarkhi girlfriend aani baykoo bethna khup luck pahije… karach je luck mala bethla. Mahit nahi kasa kay pn asa watta ki he sagla devani lihun thevala hota aaplyala ektra aanaycha. 🫠✨🫂<br><br>
+Thank you devala mala yeudi bhari aani changli girlfriend denyasathi. Tu khup perfect aahes babyyy ya generation madhe. I Loveeeee Youuuuu Sooooo Muchhhh Babyyyy 🫂♥️😘🌹<br><br>
+Aani Thankyou Sooo Muchhh My Princess majhya life madhe yenyasathi aani majhi life colourful aani khup sundar karnya sathi. 😭🫂♥️<br><br>
+Parat ekda… Happy Princess Day Babyyy 🫂♥️🥰🌹💍
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Toggle letter open/close
+  function toggleLetter(){
+    const letter = document.getElementById('letter');
+    const env = document.getElementById('envelope-emoji');
+    if(letter.style.display === 'block'){
+      letter.style.display = 'none';
+      env.style.transform = '';
+      letter.setAttribute('aria-hidden','true');
+    } else {
+      letter.style.display = 'block';
+      env.style.transform = 'scale(1.05) rotate(-6deg)';
+      letter.setAttribute('aria-hidden','false');
+      // scroll letter into view on small screens
+      setTimeout(()=> letter.scrollIntoView({behavior:'smooth', block:'center'}), 250);
+    }
+  }
+
+  // Create floating hearts (lighter intensity)
+  for (let i = 0; i < 18; i++) {
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+    const variants = ['💗','💓','💖','💘','💕'];
+    heart.innerHTML = variants[Math.floor(Math.random()*variants.length)];
+    heart.style.opacity = 0.18 + Math.random()*0.18;
+    heart.style.fontSize = (18 + Math.random()*18) + 'px';
+    document.body.appendChild(heart);
+  }
+
+  // Floating sparkles
+  setInterval(() => {
+    let sp = document.createElement('div');
+    sp.classList.add('sparkle');
+    sp.style.left = Math.random() * 100 + 'vw';
+    sp.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 1600);
+  }, 220);
+
+  // Heart trail on cursor (very subtle)
+  document.addEventListener('mousemove', function(e) {
+    let trail = document.createElement('div');
+    trail.classList.add('heart');
+    trail.style.left = e.pageX + 'px';
+    trail.style.top = e.pageY + 'px';
+    trail.style.fontSize = '12px';
+    trail.style.opacity = 0.12;
+    trail.style.animationDuration = '1.2s';
+    const variants = ['💗','💓','💖','💕'];
+    trail.innerHTML = variants[Math.floor(Math.random()*variants.length)];
+    document.body.appendChild(trail);
+    setTimeout(() => trail.remove(), 1200);
+  });
+
+  // Make sure emojis render well on some older browsers: force text-rendering
+  document.body.style.webkitFontSmoothing = 'antialiased';
+</script>
+</body>
+</html>
